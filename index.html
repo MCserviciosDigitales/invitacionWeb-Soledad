@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cumple</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Etiquetas Open Graph para WhatsApp y Redes Sociales -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Estás invitado a mi Cumple! 🥳 - Soledad">
+<meta property="og:description" content="Acompáñame a celebrar este día especial. Confirmá tu asistencia y elegí la música de la fiesta.">
+<meta property="og:image" content="https://tu-dominio.com/img/sole.png">
+<meta property="og:url" content="https://tu-dominio.com">
+</head>
+<body>
+
+  <!-- Canvas para la animación -->
+  <canvas id="bg-animation"></canvas>
+
+  <!-- Menú de Navegación -->
+  <header class="navbar">
+    <div class="logo">Mi Cumple</div>
+    <nav>
+  <ul class="nav-links">
+    <li><a href="#invitacion">Invitación</a></li>
+    <li><a href="#contador">¿Cuánto Falta?</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#regalo">Regalo</a></li>
+    <li><a href="#dresscode">Dress Code</a></li>
+    <li><a href="#playlist">Playlist</a></li>
+    <li><a href="#confirmar">Confirmar</a></li>
+  </ul>
+</nav>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main>
+  <!-- 1. Invitación (Fecha y Hora) -->
+  <!-- Banner Principal a todo lo ancho -->
+<section id="invitacion" class="hero-banner">
+  <div class="hero-overlay"></div>
+  <img src="/img/sole.png" alt="Foto de la cumpleañera" class="hero-bg-img">
+  
+  <div class="hero-content">
+    <h1 class="nombre-invitacion">Soledad</h1>
+    <!-- Frase o Pensamiento de Cumpleaños -->
+    <p class="hero-quote">"Hay momentos que merecen ser compartidos con las personas más especiales. ¡Vení a celebrar mi cumple conmigo!"</p>
+    <p class="hero-date">Sábado 29 de Agosto, 22:00 hs</p>
+    
+
+    <!-- Reproductor de Música Flotante Prominente -->
+    <div class="music-player-large">
+      <span class="music-label">Dale Play! 🎵</span>
+      <div class="player-bar">
+        <img src="/img/sole.png" alt="Portada" class="song-avatar-large">
+        <div class="player-btns">
+          <button id="btn-prev" class="music-btn-lrg" aria-label="Anterior">⏮</button>
+          <button id="btn-play" class="music-btn-lrg play-btn-lrg" aria-label="Reproducir">▶</button>
+          <button id="btn-next" class="music-btn-lrg" aria-label="Siguiente">⏭</button>
+        </div>
+      </div>
+      <audio id="bg-music" src="/img/AIRBAG - VERTE DE CERCA.mp3" loop></audio>
+    </div>
+  </div>
+
+  <!-- Divisor de olas animadas -->
+  <div class="wave-container">
+  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 10 150 40" preserveAspectRatio="none">
+    <defs>
+      <!-- Ondulación más acentuada con mayor amplitud en la curva -->
+      <path id="gentle-wave" d="M-160 44c30 0 58-28 88-28s 58 28 88 28 58-28 88-28 58 28 88 28 v44h-352z" />
+    </defs>
+    <g class="parallax">
+      <use href="#gentle-wave" x="48" y="0" fill="rgba(212, 230, 242, 0.4)" />
+      <use href="#gentle-wave" x="48" y="3" fill="rgba(140, 178, 217, 0.5)" />
+      <use href="#gentle-wave" x="48" y="6" fill="rgba(92, 138, 186, 0.7)" />
+      <use href="#gentle-wave" x="48" y="9" fill="#a4c2e0" />
+    </g>
+  </svg>
+</div>
+</section>
+
+  <!-- 2. Contador -->
+  <section id="contador" class="info-section">
+  <div  class="counter-container">
+    <h2 class="counter-title">✦ Faltan Tan Solo ✦</h2>
+    <div id="timer" class="timer-container">
+      <div class="time-box"><span id="days">00</span><p>Días</p></div>
+      <div class="time-box"><span id="hours">00</span><p>Hs</p></div>
+      <div class="time-box"><span id="minutes">00</span><p>Min</p></div>
+      <div class="time-box"><span id="seconds">00</span><p>Seg</p></div>
+    </div>
+  </div>
+</section>
+
+  <!-- 3. Ubicación -->
+  <section id="ubicacion" class="info-section">
+    <div class="glass-card">
+      <h2 class= card-title  style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <img src="/img/marcador-de-posicion.png" alt="Icono ubicacion" style="width: 56px; height: 56px; object-fit: contain;">¿Dónde?</h2>
+      <p>Te espero para celebrar juntos, el día 29 de Agosto 2026 a las 22:00hs en Bahamas 4525 B° Cabo Farina</p>
+    </div>
+  </section>
+
+  <!-- 4. Regalo -->
+  <section id="regalo" class="info-section">
+  <div class="glass-card">
+    <h2 class= card-title style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <img src="/img/regalo.png" alt="Icono Regalo" style="width: 86px; height: 86px; object-fit: contain;">
+      Regalos
+    </h2>
+    <p>Que me acompañes en este día ya es un regalo, pero si querés sumarme un detalle especial, podrás dejarlo en mi mesa de regalos, o también podés hacerlo por transferencia a mi cuenta... </p>
+    
+    <div style="margin: 20px 0; text-align: center;">
+      <p style="font-weight: bold; margin-bottom: 10px;">ALIAS:</p>
+      <p id="aliasText" style="font-size: 1.2em; color: var(--blue-dark); font-weight: bold;">Soledad.a.dk</p>
+      <button class="btn" style="margin-top: 10px; padding: 0.6rem 1.2rem; font-size: 0.9rem;" onclick="copyAlias()">
+        <span style="margin-right: 5px;">📋</span> Copiar Alias
+      </button>
+    </div>
+
+    <p>y recuerda: ¡Tu cariño es el mejor regalo que puedo recibir!"</p>
+  </div>
+</section>
+
+  <!-- 5. Dress Code -->
+  <section id="dresscode" class="info-section">
+    <div class="glass-card">
+      <h2 class= card-title style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <img src="/img/codigo-de-vestimenta.png" alt="Icono vestimenta" style="width: 86px; height: 86px; object-fit: contain;">Dress Code</h2>
+      <p> Esta noche, el azul será mi color especial. ¡Elegí otro color y sumate a la fiesta!</p>
+      
+      <!-- Separador con corazón -->
+      <div class="divider-heart">
+         <span></span>
+         <i>🤍</i>
+         <span></span>
+      </div>
+
+      <p class="dresscode-subtitle">Libre y Felíz</p>
+    </div>
+  </section>
+
+ <!-- 6. Sección Playlist -->
+<section id="playlist" class="info-section">
+  <div class="glass-card">
+    <h2 class="card-title">
+      <img src="/img/musica.png" alt="Icono Musica" alt="Icono musica" style="width: 86px; height: 86px; object-fit: contain;">
+      Música e Ideas
+    </h2>
+    <p class="card-subtitle">¿Qué tema no puede faltar en la fiesta? Armemos juntos la Playlist</p>
+
+    <form action="https://formsubmit.co/Cristalcos22@gmail.com" method="POST" class="custom-form">
+      <input type="hidden" name="_subject" value="¡Nueva canción para la fiesta! 🎵">
+      <input type="hidden" name="_captcha" value="false">
+
+      <div class="form-group">
+        <label for="music-nombre">Tu Nombre:</label>
+        <input type="text" id="music-nombre" name="Invitado" placeholder="Escribe tu nombre y apellido" required>
+      </div>
+
+      <div class="form-group">
+        <label for="music-cancion">Canción recomendada:</label>
+        <input type="text" id="music-cancion" name="Canción" placeholder="Nombre del tema / artista" required>
+      </div>
+
+      <button type="submit" class="btn btn-submit">
+        Enviar Recomendación
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- 8. Confirmar por WhatsApp -->
+<section id="confirmar" class="info-section">
+  <div class="glass-card">
+    <h2 class="card-title">Confirmá tu asistencia</h2>
+    <p class="card-subtitle">Tu respuesta es muy importante para nosotros. Confirmá antes del 20/08/2026</p>
+
+    <form onsubmit="enviarRSVPWhatsApp(event)" class="custom-form">
+
+      <div class="form-group">
+        <label for="rsvp-nombre">Tu nombre:</label>
+        <input type="text" id="rsvp-nombre" placeholder="Escribe tu nombre y apellido" required>
+      </div>
+
+      <div class="form-group">
+        <label for="rsvp-personas">Cantidad de personas:</label>
+        <input type="number" id="rsvp-personas" value="1" min="1" max="10" required>
+      </div>
+
+      <div class="form-group">
+        <label for="rsvp-asistencia">¿Asistirás?</label>
+        <select id="rsvp-asistencia" required>
+          <option value="" disabled selected>Seleccioná una opción</option>
+          <option value="Sí, asistiré con alegría 🥳">🌿 Sí, asistiré con alegría</option>
+          <option value="No podré asistir 😔">😔 No, no podré asistir</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="rsvp-mensaje">Mensaje (OPCIONAL):</label>
+        <textarea id="rsvp-mensaje" rows="3" placeholder="Un mensaje de cariño..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-wsp">
+        💬 CONFIRMAR POR WHATSAPP
+      </button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Divisor de olas antes del Footer -->
+<div class="wave-container wave-footer">
+  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 10 150 40" preserveAspectRatio="none">
+    <defs>
+      <path id="gentle-wave-footer" d="M-160 44c30 0 58-28 88-28s 58 28 88 28 58-28 88-28 58 28 88 28 v44h-352z" />
+    </defs>
+    <g class="parallax-footer">
+      <use href="#gentle-wave-footer" x="48" y="0" fill="rgba(212, 230, 242, 0.4)" />
+      <use href="#gentle-wave-footer" x="48" y="3" fill="rgba(140, 178, 217, 0.5)" />
+      <use href="#gentle-wave-footer" x="48" y="6" fill="rgba(92, 138, 186, 0.7)" />
+      <use href="#gentle-wave-footer" x="48" y="9" fill="#1a2e40" /> <!-- Mismo color de fondo que tu footer -->
+    </g>
+  </svg>
+</div>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Cumple de Soledad | DIGITAL EXPERIENCE BY "MC-Servicios digitales".</p>
+    <p>Hecho con ♥ Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
