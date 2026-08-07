@@ -815,25 +815,59 @@ main {
 
 
 /* Ajuste Responsive para pantallas pequeñas / Celulares */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
 @media (max-width: 768px) {
-  /* Le damos más espacio al área principal para que el contenido respire */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1000;
+  }
+
+  .menu-toggle {
+    display: block; /* Muestra las tres rayitas en celulares */
+  }
+
+  /* La lista de enlaces se oculta en celulares por defecto */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 15px;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    list-style: none;
+    gap: 12px;
+    margin: 0;
+  }
+
+  /* Clase que activa JavaScript para mostrar el menú desplegado */
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Ajuste de espacio para que las olas no pisen el contenido */
   .hero-section, 
   .header-content {
-    padding-bottom: 120px;
-    min-height: 100vh;
+    padding-bottom: 60px;
   }
 
-  /* Reducimos un poco las olas solo en celulares para que no monten el texto */
   .waves {
-    height: 80px;
-    min-height: 80px;
-  }
-
-  /* Hacemos el menú navegable deslizable en x sin amontonarse */
-  .nav-menu {
-    display: flex;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding: 10px;
+    height: 60px;
+    min-height: 60px;
   }
 }

@@ -181,3 +181,23 @@ function enviarRSVPWhatsApp(event) {
   const url = `https://api.whatsapp.com/send?phone=${telefono}&text=${encodeURIComponent(textoWS)}`;
   window.open(url, '_blank');
 }
+
+// Control del Menú Hamburguesa en Celulares
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (menuToggle && navLinks) {
+    // Abrir o cerrar menú al tocar el botón ☰
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Cerrar automáticamente el menú al hacer clic en cualquier opción
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+});
