@@ -814,18 +814,19 @@ main {
 .parallax-footer > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
 
 
-/* Ajuste Responsive para pantallas pequeñas / Celulares */
+/* --- AJUSTE RESPONSIVE FINAL --- */
+
 .menu-toggle {
   display: none;
-  font-size: 26px;
+  font-size: 28px;
   background: transparent;
   color: #ffffff;
   border: none;
   cursor: pointer;
-  
 }
 
 @media (max-width: 768px) {
+  /* 1. Navbar limpia: Logo a la izquierda, botón a la DERECHA */
   .navbar {
     display: flex !important;
     justify-content: space-between !important;
@@ -836,62 +837,88 @@ main {
   }
 
   .menu-toggle {
-    display: block !important; /* Muestra las tres rayitas en celulares */
+    display: block !important;
   }
 
-  
-  /* Clase que activa JavaScript para mostrar el menú desplegado */
+  /* Ocultar los links dentro del botón hamburguesa */
+  .nav-links {
+    display: none !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 15px;
+    background: rgba(15, 23, 42, 0.98);
+    border-radius: 10px;
+    padding: 15px 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    list-style: none;
+    gap: 12px;
+    margin: 0;
+    text-align: right;
+  }
+
   .nav-links.active {
-    display: flex;
+    display: flex !important;
   }
 
-  /* 2. Reducir tipografía de Soledad para que entre en pantalla */
+  /* 2. Título Soledad: elegante, grande pero arriba de la cabeza/cara */
   h1, .hero-title, .title-soledad, header h1 {
-    font-size: 3rem !important; /* Reduce el tamaño gigante */
-    max-width: 100% !important;
-    overflow-wrap: break-word;
-    margin: 10px 0 !important;
+    font-size: 3.8rem !important;
+    margin-top: 0px !important;
+    margin-bottom: 5px !important;
+    line-height: 1 !important;
   }
 
-  /* 3. Subir el Reproductor por encima de las Olas */
+  /* 3. Reproductor FLACUCHIN / COMPACTO */
   .music-player, .player, [class*="player"] {
     position: relative !important;
-    z-index: 20 !important; /* Lo pone por delante de las olas */
-    margin-bottom: 30px !important;
+    z-index: 20 !important;
+    padding: 6px 15px !important; /* Lo desinfla y quita lo gordo */
+    max-width: 280px !important;   /* Ancho estilizado */
+    margin: 10px auto 0 auto !important; /* Pegado abajo correctamente */
+    height: auto !important;
   }
 
-  
- .waves {
-    position: relative;
-    z-index: 1 !important; /* Las olas quedan atrás */
+  .music-player img, .player img {
+    width: 40px !important;  /* Foto chiquita dentro del reproductor */
     height: 40px !important;
   }
 
-  /* 4. Contador: Reducir cajas para que entren las 4 en la misma fila */
+  .music-player button, .player button {
+    transform: scale(0.85); /* Botones reducidos y finos */
+  }
+
+  .waves {
+    position: relative;
+    z-index: 1 !important;
+    height: 40px !important;
+    margin-top: -15px !important; /* Traslapa con las olas para integrarse */
+  }
+
+  /* 4. Contador perfectamente alineado en 1 fila */
   .contador-container, .countdown, [class*="contador"] {
     display: flex !important;
     flex-direction: row !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 6px !important; /* Reducimos el espacio entre cajas */
-    flex-wrap: nowrap !important; /* PROHIBIDO saltar de fila */
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
     width: 100% !important;
     padding: 0 10px !important;
   }
 
-  /* Ajustar tamaño de cada cajita del contador */
   .contador-box, .time-box, .countdown-item, .countdown > div {
-    min-width: 65px !important;
-    max-width: 75px !important;
-    padding: 8px 4px !important;
+    min-width: 60px !important;
+    max-width: 70px !important;
+    padding: 6px 2px !important;
     flex: 1 !important;
   }
 
   .contador-box span, .time-box span, .countdown-item span {
-    font-size: 1.3rem !important; /* Números un poco más chicos */
+    font-size: 1.2rem !important;
   }
 
   .contador-box p, .time-box p, .countdown-item p {
-    font-size: 0.65rem !important; /* Texto DÍAS/HS/MIN/SEG */
+    font-size: 0.65rem !important;
   }
 }
