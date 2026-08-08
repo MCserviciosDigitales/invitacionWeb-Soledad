@@ -680,15 +680,17 @@ main {
 .btn-wsp:hover {
   background: #1eb857;
 }
-
+/*==================================*/
+/* Ajuste para (PC) de escritorio */
+/*==================================*/
 .nombre-invitacion {
-  font-family: 'Great Vibes', cursive;
-  font-size: 10.5rem; /* Ajusta la escala según tu gusto */
-  font-weight: 400;
-  color: #ffffff;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); /* Ayuda a contrastar sobre la foto */
-  margin-bottom: 0.2rem;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 10rem;
+  margin-top: 200px; /* Baja el nombre al cuello en monitores grandes */
+  margin-bottom: 10px;
+  line-height: 1;
 }
+/*==========FIN========================*/
 
 .hero-quote {
   font-size: 1.1rem;
@@ -814,111 +816,231 @@ main {
 .parallax-footer > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
 
 
-/* --- AJUSTE RESPONSIVE FINAL --- */
+/* ==========================================
+   ESTILOS CORREGIDOS (PC Y CELULAR)
+   ========================================== */
 
-.menu-toggle {
-  display: none;
-  font-size: 28px;
-  background: transparent;
-  color: #ffffff;
-  border: none;
-  cursor: pointer;
+/* 1. La sección principal organiza su contenido de arriba hacia abajo */
+.hero-banner {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  padding-top: 60px !important; /* Espacio para el navbar */
+  box-sizing: border-box !important;
 }
 
+/* 2. El contenedor de texto y reproductor ocupa el espacio superior */
+.hero-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  z-index: 10 !important;
+  flex-grow: 1 !important;
+}
+
+/* 3. ====== EFECTO OLAS PARA PC======== */
+.wave-container {
+  width: 100% !important;
+  height: 125px !important;
+  z-index: 5 !important;
+  margin-top: auto !important; /* Empuja la ola al final exacto */
+  line-height: 0 !important;
+}
+
+.waves {
+  width: 100% !important;
+  height: 125px !important;
+  display: block !important;
+}
+/* 3. ====== FIN EFECTO OLAS PARA PC======== */
+
+/*=================================*/
+/* Oculta botón hamburguesa en PC*/
+/*=================================*/
+.menu-toggle {
+  display: none !important;
+}
+/*====FIN BTN HAMBURGUESA ============*/
+
+
+/* --- ADAPTACIÓN EXCLUSIVA PARA CELULARES --- */
 @media (max-width: 768px) {
-  /* 1. Navbar limpia: Logo a la izquierda, botón a la DERECHA */
+
+  /* Secciones más juntas en celular */
+  section {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  /* Menu Hamburguesa alineado en el Navbar */
   .navbar {
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
     padding: 10px 20px !important;
-    position: relative;
-    z-index: 1000;
+    position: relative !important;
+    z-index: 1000 !important;
   }
 
   .menu-toggle {
     display: block !important;
   }
 
-  /* Ocultar los links dentro del botón hamburguesa */
   .nav-links {
     display: none !important;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    right: 15px;
-    background: rgba(15, 23, 42, 0.98);
-    border-radius: 10px;
-    padding: 15px 25px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    list-style: none;
-    gap: 12px;
-    margin: 0;
-    text-align: right;
+    flex-direction: column !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 15px !important;
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-radius: 10px !important;
+    padding: 15px 20px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+    list-style: none !important;
+    gap: 12px !important;
+    text-align: right !important;
   }
 
   .nav-links.active {
     display: flex !important;
   }
 
-  /* 2. Título Soledad: elegante, grande pero arriba de la cabeza/cara */
-  h1, .hero-title, .title-soledad, header h1 {
-    font-size: 3.8rem !important;
-    margin-top: 0px !important;
+  /*=== AJUSTE PARA CELULAR ==== */
+  .nombre-invitacion {
+    font-size: 5rem !important;
+    margin-top: 155px !important;
     margin-bottom: 5px !important;
     line-height: 1 !important;
   }
+  /*===  FIN AJUSTE PARA CELULAR ==== */
 
-  /* 3. Reproductor FLACUCHIN / COMPACTO */
-  .music-player, .player, [class*="player"] {
-    position: relative !important;
-    z-index: 20 !important;
-    padding: 6px 15px !important; /* Lo desinfla y quita lo gordo */
-    max-width: 280px !important;   /* Ancho estilizado */
-    margin: 10px auto 0 auto !important; /* Pegado abajo correctamente */
-    height: auto !important;
+  .hero-quote {
+    font-size: 0.85rem !important;
+    padding: 0 15px !important;
+    margin-bottom: 5px !important;
   }
 
-  .music-player img, .player img {
-    width: 40px !important;  /* Foto chiquita dentro del reproductor */
-    height: 40px !important;
+  .hero-date {
+    font-size: 0.95rem !important;
+    margin-bottom: 10px !important;
   }
 
-  .music-player button, .player button {
-    transform: scale(0.85); /* Botones reducidos y finos */
+  /* Reproductor compacto y flaco */
+  .music-player-large {
+    margin-top: 5px !important;
+    margin-bottom: 15px !important;
   }
 
-  .waves {
-    position: relative;
-    z-index: 1 !important;
-    height: 40px !important;
-    margin-top: -15px !important; /* Traslapa con las olas para integrarse */
+  .music-label {
+    font-size: 0.85rem !important;
   }
 
-  /* 4. Contador perfectamente alineado en 1 fila */
-  .contador-container, .countdown, [class*="contador"] {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-wrap: nowrap !important;
-    width: 100% !important;
-    padding: 0 10px !important;
+  .player-bar {
+    padding: 6px 12px !important;
+    gap: 10px !important;
   }
 
-  .contador-box, .time-box, .countdown-item, .countdown > div {
-    min-width: 60px !important;
-    max-width: 70px !important;
-    padding: 6px 2px !important;
-    flex: 1 !important;
+  .song-avatar-large {
+    width: 38px !important;
+    height: 38px !important;
   }
 
-  .contador-box span, .time-box span, .countdown-item span {
-    font-size: 1.2rem !important;
+  .music-btn-lrg {
+    font-size: 1rem !important;
+    padding: 5px 8px !important;
   }
 
-  .contador-box p, .time-box p, .countdown-item p {
-    font-size: 0.65rem !important;
+  /*  ====== EFECTO OLAS PARA TEL======== */
+  .wave-container, .waves {
+    height: 80px !important;
   }
+  /*  ======FIN EFECTO OLAS PARA TEL======== */
+
+  
+}
+
+/* -----------------------------------------
+   Efecto de marca MC Servicios Digitales
+----------------------------------------- */
+.contenedor-marca-brillante {
+  color: #98FF98; /* Verde Menta */
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 5px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+}
+
+.contenedor-marca-brillante span {
+  display: inline-block;
+  position: relative;
+  animation: efecto-lupa-luz 6s infinite, pulso-neon 3s infinite ease-in-out;
+}
+
+/* Secuencia de la luz viajando por cada letra */
+.contenedor-marca-brillante span:nth-child(1)  { animation-delay: 0.1s; } /* M */
+.contenedor-marca-brillante span:nth-child(2)  { animation-delay: 0.2s; } /* C */
+.contenedor-marca-brillante span:nth-child(3)  { animation-delay: 0.3s; } /*   */
+.contenedor-marca-brillante span:nth-child(4)  { animation-delay: 0.4s; } /* S */
+.contenedor-marca-brillante span:nth-child(5)  { animation-delay: 0.5s; } /* e */
+.contenedor-marca-brillante span:nth-child(6)  { animation-delay: 0.6s; } /* r */
+.contenedor-marca-brillante span:nth-child(7)  { animation-delay: 0.7s; } /* v */
+.contenedor-marca-brillante span:nth-child(8)  { animation-delay: 0.8s; } /* i */
+.contenedor-marca-brillante span:nth-child(9)  { animation-delay: 0.9s; } /* c */
+.contenedor-marca-brillante span:nth-child(10) { animation-delay: 1.0s; } /* i */
+.contenedor-marca-brillante span:nth-child(11) { animation-delay: 1.1s; } /* o */
+.contenedor-marca-brillante span:nth-child(12) { animation-delay: 1.2s; } /* s */
+.contenedor-marca-brillante span:nth-child(13) { animation-delay: 1.3s; } /*   */
+.contenedor-marca-brillante span:nth-child(14) { animation-delay: 1.4s; } /* D */
+.contenedor-marca-brillante span:nth-child(15) { animation-delay: 1.5s; } /* i */
+.contenedor-marca-brillante span:nth-child(16) { animation-delay: 1.6s; } /* g */
+.contenedor-marca-brillante span:nth-child(17) { animation-delay: 1.7s; } /* i */
+.contenedor-marca-brillante span:nth-child(18) { animation-delay: 1.8s; } /* t */
+.contenedor-marca-brillante span:nth-child(19) { animation-delay: 1.9s; } /* a */
+.contenedor-marca-brillante span:nth-child(20) { animation-delay: 2.0s; } /* l */
+.contenedor-marca-brillante span:nth-child(21) { animation-delay: 2.1s; } /* e */
+.contenedor-marca-brillante span:nth-child(22) { animation-delay: 2.2s; } /* s */
+
+/* Keyframes de animación */
+@keyframes efecto-lupa-luz {
+  0%, 20%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  10% {
+    transform: scale(1.25);
+    filter: brightness(2);
+  }
+}
+
+@keyframes pulso-neon {
+  0%, 100% {
+    text-shadow: 0 0 2px #98FF98;
+  }
+  50% {
+    text-shadow: 0 0 8px #98FF98, 0 0 12px #98FF98;
+  }
+
+}
+/*================================================== */
+/* Reduce espacio vertical entre secciones y tarjetas */
+/* PARA PC */
+/*================================================== */
+section {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  min-height: auto !important; /* Evita que las secciones fuercen el alto de pantalla completa */
+}
+
+/* Espaciado compacto para las tarjetas */
+.card, [class*="-card"], .section-container {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
 }
