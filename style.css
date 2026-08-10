@@ -1060,3 +1060,20 @@ input[type="number"]::-webkit-outer-spin-button {
   opacity: 1 !important;
   display: block !important;
 }
+
+/* ====================================================
+   Efecto Táctil para Cards en Celulares (@media mobile)
+   ==================================================== */
+@media (max-width: 768px) {
+  /* Transición suave para que la animación no sea brusca */
+  .glass-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+  }
+
+  /* Al tocar con el dedo la tarjeta en el celular */
+  .glass-card:active {
+    transform: scale(1.03) !important; /* Se agranda un poquitito */
+    filter: brightness(1.2) !important; /* Brilla más la tarjeta */
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6) !important; /* Resplandor exterior */
+  }
+}
