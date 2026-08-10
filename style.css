@@ -780,7 +780,7 @@ main {
 
 .divider-heart i {
   font-style: normal;
-  font-size: 0.9rem;
+  font-size: 1.5rem;
   opacity: 0.8;
   animation: heartPulse 2s infinite ease-in-out;
 }
