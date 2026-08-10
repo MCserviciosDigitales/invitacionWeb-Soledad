@@ -155,12 +155,12 @@ function copyAlias() {
     alert('No se pudo copiar el alias automáticamente. Por favor, cópialo manualmente.');
   });
 }
-
 function enviarRSVPWhatsApp(event) {
   event.preventDefault(); // Evita que la página se recargue
 
-  // Coloca AQUÍ tu número de teléfono de WhatsApp con código de país (ejemplo: 5493511234567)
-  const telefono = "549351767895"; 
+  // IMPORTANTE: Asegurate de poner los 7 dígitos completos del número.
+  // Ejemplo: 549351 + 7 dígitos del celular
+  const telefono = "5493517567895"; 
 
   const nombre = document.getElementById('rsvp-nombre').value;
   const personas = document.getElementById('rsvp-personas').value;
@@ -177,27 +177,7 @@ function enviarRSVPWhatsApp(event) {
     textoWS += `💬 *Mensaje:* ${mensaje}\n`;
   }
 
-  // Abre WhatsApp Web o la App directamente con el texto prefijado
-  const url = `https://api.whatsapp.com/send?phone=${telefono}&text=${encodeURIComponent(textoWS)}`;
+  // Usa wa.me que funciona directo en celulares y PC
+  const url = `https://wa.me/${telefono}?text=${encodeURIComponent(textoWS)}`;
   window.open(url, '_blank');
 }
-
-// Control del Menú Hamburguesa en Celulares
-document.addEventListener('DOMContentLoaded', () => {
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-
-  if (menuToggle && navLinks) {
-    // Abrir o cerrar menú al tocar el botón ☰
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-
-    // Cerrar automáticamente el menú al hacer clic en cualquier opción
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-      });
-    });
-  }
-});

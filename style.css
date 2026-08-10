@@ -686,9 +686,10 @@ main {
 .nombre-invitacion {
   font-family: 'Great Vibes', cursive !important;
   font-size: 10rem;
-  margin-top: 200px; /* Baja el nombre al cuello en monitores grandes */
+  margin-top: 300px; /* Baja el nombre al cuello en monitores grandes */
   margin-bottom: 10px;
   line-height: 1;
+  
 }
 /*==========FIN========================*/
 
@@ -913,7 +914,7 @@ main {
   /*=== AJUSTE PARA CELULAR ==== */
   .nombre-invitacion {
     font-size: 5rem !important;
-    margin-top: 155px !important;
+    margin-top: 280px !important;
     margin-bottom: 5px !important;
     line-height: 1 !important;
   }
@@ -947,7 +948,12 @@ main {
 
   .song-avatar-large {
     width: 38px !important;
+    min-width: 38px !important;
     height: 38px !important;
+    min-height: 38px !important; /* Evita que pierda altura */
+    object-fit: cover !important;/* Mantiene la proporción de la foto sin deformarla */
+    border-radius: 50% !important; /* Mantiene la forma circular redonda */
+    flex-shrink: 0 !important;   /* Impide que el flexbox la deforme */
   }
 
   .music-btn-lrg {
@@ -968,7 +974,7 @@ main {
    Efecto de marca MC Servicios Digitales
 ----------------------------------------- */
 .contenedor-marca-brillante {
-  color: #98FF98; /* Verde Menta */
+  color: #949fbd; /* Verde Menta */
   text-decoration: none;
   font-weight: bold;
   margin-left: 5px;
@@ -1043,4 +1049,14 @@ section {
 .card, [class*="-card"], .section-container {
   margin-top: 10px !important;
   margin-bottom: 10px !important;
+}
+
+/* ============================================================ */
+/* Mostrar las flechitas de incremento en inputs de tipo number */
+/* ============================================================ */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: inner-spin-button !important;
+  opacity: 1 !important;
+  display: block !important;
 }
